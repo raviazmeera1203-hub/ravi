@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ravi Azmeera — Supply Chain Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F9F8F6;
+    --surface: #FFFFFF;
+    --ink: #1C1C1C;
+    --mid: #6B6B6B;
+    --light: #B0B0B0;
+    --accent: #2A5C45;
+    --accent-light: #EAF2EE;
+    --rule: #E4E2DE;
+    --sans: 'Inter', sans-serif;
+    --serif: 'DM Serif Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(249,248,246,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-inner { width: 100%; }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--mid);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--mid);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 5%;
+    border-top: 1px solid var(--rule);
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-item:first-of-type { border-top: 1px solid var(--rule); }
+  .exp-meta { padding-top: 4px; }
+  .exp-dates {
+    font-size: 0.8rem;
+    color: var(--mid);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .exp-loc {
+    font-size: 0.78rem;
+    color: var(--light);
+  }
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .exp-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--mid);
+    padding: 5px 0 5px 16px;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--accent);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .skill-card {
+    background: var(--surface);
+    padding: 28px 24px;
+  }
+  .skill-card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.74rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  /* EDUCATION */
+  .edu-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 0 40px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .edu-item:first-of-type { border-top: 1px solid var(--rule); }
+  .edu-dates { font-size: 0.8rem; color: var(--mid); padding-top: 4px; }
+  .edu-school { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); margin-bottom: 4px; }
+  .edu-degree { font-size: 0.85rem; color: var(--mid); }
+  .edu-loc { font-size: 0.78rem; color: var(--light); margin-top: 2px; }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-info p { color: var(--mid); font-size: 0.92rem; line-height: 1.75; margin-bottom: 28px; }
+  .contact-detail {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.88rem; color: var(--ink);
+  }
+  .contact-icon {
+    width: 32px; height: 32px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* FORM */
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); }
+  input, textarea {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 11px 14px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 110px; }
+  button[type="submit"] {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 3px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+  }
+  button[type="submit"]:hover { opacity: 0.85; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--ink); color: #fff;
+    font-size: 0.85rem; padding: 12px 22px;
+    border-radius: 4px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    max-width: 900px; margin: 0 auto;
+    padding: 28px 5%;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--light);
+  }
+
+  @media (max-width: 640px) {
+    .exp-item, .edu-item { grid-template-columns: 1fr; gap: 8px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#top">Ravi Azmeera</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="top">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Supply Chain Analyst · Houston, TX</div>
+      <h1>Ravi<br>Azmeera</h1>
+      <p class="hero-sub">Results-driven analyst with 4+ years optimising global supply chains — from demand planning and inventory management to vendor coordination and 3PL relationships.</p>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Vendors Managed</div>
+        </div>
+        <div>
+          <div class="stat-num">15%</div>
+          <div class="stat-label">Delays Reduced</div>
+        </div>
+        <div>
+          <div class="stat-num">8%</div>
+          <div class="stat-label">Freight Cost Saved</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work Experience</div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-dates">Jan 2026 – Present</div>
+      <div class="exp-loc">Houston, TX</div>
+    </div>
+    <div>
+      <div class="exp-company">Nippon Express</div>
+      <div class="exp-title">Supply Chain Analyst</div>
+      <ul class="exp-bullets">
+        <li>Analyse end-to-end supply chain data to identify bottlenecks and implement process improvements, reducing operational delays by 15%.</li>
+        <li>Collaborate with freight and customs teams to ensure timely processing of international shipments across air, ocean, and ground transportation.</li>
+        <li>Monitor KPIs including on-time delivery, inventory turnover, and order fulfilment accuracy using Power BI dashboards.</li>
+        <li>Support demand planning and inventory optimisation to reduce excess stock and prevent stockouts.</li>
+        <li>Coordinate with vendors and internal stakeholders to resolve supply disruptions and maintain SLAs.</li>
+        <li>Prepare weekly and monthly performance reports for management review and strategic planning.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-dates">Nov 2020 – Dec 2023</div>
+      <div class="exp-loc">Hyderabad, India</div>
+    </div>
+    <div>
+      <div class="exp-company">Mahindra Logistics</div>
+      <div class="exp-title">Supply Chain Analyst</div>
+      <ul class="exp-bullets">
+        <li>Managed inbound and outbound logistics, coordinating with 20+ vendors across multiple distribution centres to ensure on-time delivery.</li>
+        <li>Conducted root cause analysis on supply chain disruptions, improving delivery accuracy by 12%.</li>
+        <li>Utilised SAP ERP to track purchase orders, inventory levels, and shipment statuses with real-time accuracy.</li>
+        <li>Participated in S&OP meetings to align supply chain strategy with business forecasts.</li>
+        <li>Assisted in 3PL contract negotiations, contributing to an 8% reduction in overall freight costs.</li>
+        <li>Generated weekly performance reports identifying trends and recommending process improvements.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills & Tools</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Supply Chain</div>
+      <div class="skill-tags">
+        <span class="tag">Demand Planning</span>
+        <span class="tag">Inventory Mgmt</span>
+        <span class="tag">S&OP</span>
+        <span class="tag">Procurement</span>
+        <span class="tag">Vendor Mgmt</span>
+        <span class="tag">3PL Coordination</span>
+        <span class="tag">Order Fulfilment</span>
+        <span class="tag">Freight Mgmt</span>
+        <span class="tag">Import/Export</span>
+        <span class="tag">Customs Compliance</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Analytics</div>
+      <div class="skill-tags">
+        <span class="tag">KPI Dashboards</span>
+        <span class="tag">Root Cause Analysis</span>
+        <span class="tag">Forecasting</span>
+        <span class="tag">Cost Optimisation</span>
+        <span class="tag">Spend Analysis</span>
+        <span class="tag">Process Improvement</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Tools & Systems</div>
+      <div class="skill-tags">
+        <span class="tag">SAP ERP</span>
+        <span class="tag">Oracle ERP</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Excel (Advanced)</span>
+        <span class="tag">WMS</span>
+        <span class="tag">EDI Integration</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Methodology</div>
+      <div class="skill-tags">
+        <span class="tag">Lean Six Sigma</span>
+        <span class="tag">Process Mapping</span>
+        <span class="tag">Risk Management</span>
+        <span class="tag">Workflow Optimisation</span>
+        <span class="tag">Cross-functional Collab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+
+  <div class="edu-item">
+    <div class="edu-dates">Jan 2024 – Dec 2025</div>
+    <div>
+      <div class="edu-school">Lamar University</div>
+      <div class="edu-degree">Master of Science, Management Information Systems</div>
+      <div class="edu-loc">Beaumont, TX</div>
+    </div>
+  </div>
+
+  <div class="edu-item">
+    <div class="edu-dates">Jun 2017 – May 2021</div>
+    <div>
+      <div class="edu-school">BV Raju Institute of Technology</div>
+      <div class="edu-degree">Bachelor of Technology, Mechanical Engineering</div>
+      <div class="edu-loc">Hyderabad, India</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Open to new opportunities in supply chain, logistics, and operations. Feel free to reach out directly or send a message below.</p>
+      <div class="contact-detail">
+        <div class="contact-row">
+          <div class="contact-icon">✉</div>
+          <span>razmeera942@gmail.com</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">☎</div>
+          <span>(832) 212-8059</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <span>Houston, TX</span>
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="What's this about?" />
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message..." required></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ravi Azmeera</span>
+  <span>Supply Chain Analyst · Houston, TX</span>
+</footer>
+
+<div class="toast" id="toast">Message sent — I'll be in touch soon.</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    e.target.reset();
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+</script>
+
+</body>
+</html>
